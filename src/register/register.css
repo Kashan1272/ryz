@@ -1,0 +1,119 @@
+/* ---------- /register/<token> ---------- */
+.reg-page {
+  min-height: 100svh;
+  padding: clamp(2rem, 6vw, 4rem) 0 3rem;
+  background: radial-gradient(ellipse 60% 40% at 50% 0%, rgba(212, 174, 106, 0.14), transparent 70%), var(--bg);
+}
+.reg-head {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  margin-bottom: 2rem;
+}
+.reg-logo img {
+  width: 92px;
+  height: auto;
+  filter: drop-shadow(0 8px 20px rgba(0, 0, 0, 0.6));
+}
+.reg-eyebrow {
+  margin: 1rem 0 0.3rem;
+  font-family: var(--font-display);
+  font-size: 0.7rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--ivory-dim);
+}
+.reg-head h1 {
+  margin: 0;
+  font-size: clamp(2rem, 6vw, 2.8rem);
+  letter-spacing: 0.08em;
+  background: linear-gradient(180deg, var(--gold-bright), var(--gold-deep));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.reg-for {
+  margin: 0.6rem 0 0;
+  padding: 0.25rem 0.9rem;
+  font-family: var(--font-display);
+  font-size: 0.78rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--gold-bright);
+  border: 1px solid var(--gold-deep);
+}
+.reg-msg {
+  text-align: center;
+  color: var(--ivory-dim);
+}
+.reg-back {
+  display: block;
+  margin-top: 1.5rem;
+  text-align: center;
+}
+
+/* your registration status */
+.reg-status {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+  text-align: center;
+}
+.reg-status-label {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 0.7rem;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  color: var(--ivory-dim);
+}
+.reg-status h3 {
+  margin: 0;
+  font-size: clamp(1.3rem, 4vw, 1.7rem);
+  color: var(--gold-bright);
+}
+.reg-status.is-valid h3,
+.reg-status.is-checked_in h3 {
+  color: #9fd8a4;
+}
+.reg-status.is-declined h3,
+.reg-status.is-revoked h3 {
+  color: #f0a39a;
+}
+.reg-status-hint {
+  margin: 0;
+  font-style: italic;
+  color: var(--ivory-dim);
+}
+.status-lookup {
+  margin-top: 2rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--line);
+  text-align: center;
+}
+.status-lookup-toggle {
+  padding: 0.25rem;
+  font: inherit;
+  color: var(--ivory-dim);
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+.status-lookup-toggle strong {
+  color: var(--gold-bright);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.status-lookup-form {
+  margin-top: 1rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  text-align: left;
+}
+.status-lookup-form .form-grid {
+  width: 100%;
+}
