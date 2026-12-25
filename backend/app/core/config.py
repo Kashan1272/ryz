@@ -6,6 +6,8 @@ from typing import List
 from dotenv import load_dotenv
 
 load_dotenv()
+# Render "Secret Files" are mounted here; a .env added there works like real environment variables.
+load_dotenv("/etc/secrets/.env")
 
 
 def _list(name: str, default: str) -> List[str]:

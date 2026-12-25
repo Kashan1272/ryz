@@ -22,9 +22,13 @@ def create_app(connect_db: bool = True) -> FastAPI:
             log.warning("SECRET_KEY is not set; admin sessions will end whenever the server restarts.")
         if connect_db:
             if not os.getenv("MONGODB_URI"):
+                # Names only (never values): spot typos like MONGO_URI or "MONGODB_URI " with a space.
+                similar = sorted(repr(k) for k in os.environ if "MONGO" in k.upper() or "URI" in k.upper())
                 log.error(
                     "MONGODB_URI is not set, so the API is trying mongodb://localhost:27017. "
-                    "On Render: open the service > Environment and add MONGODB_URI (your MongoDB Atlas connection string)."
+                    "On Render: open the service > Environment and add MONGODB_URI (your MongoDB Atlas connection string). "
+                    "Similar variable names found: %s",
+                    ", ".join(similar) or "none",
                 )
             try:
                 database.connect()
