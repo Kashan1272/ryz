@@ -42,7 +42,9 @@ ticket_limit = rate_limit(
 
 @router.get("/health")
 def health():
-    return {"ok": True}
+    from ..core import database
+
+    return {"ok": True, "database": database.status()}
 
 
 @router.get("/roles")

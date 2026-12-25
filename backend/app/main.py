@@ -21,7 +21,21 @@ def create_app(connect_db: bool = True) -> FastAPI:
         if not os.getenv("SECRET_KEY"):
             log.warning("SECRET_KEY is not set; admin sessions will end whenever the server restarts.")
         if connect_db:
-            database.connect()
+            if not os.getenv("MONGODB_URI"):
+                log.error(
+                    "MONGODB_URI is not set, so the API is trying mongodb://localhost:27017. "
+                    "On Render: open the service > Environment and add MONGODB_URI (your MongoDB Atlas connection string)."
+                )
+            try:
+                database.connect()
+                log.info("Connected to MongoDB (database: %s).", settings.mongodb_db)
+            except Exception as exc:  # noqa: BLE001
+                # Keep serving (health check stays green) and retry on the next requests.
+                log.error(
+                    "Could not reach MongoDB (%s). Check MONGODB_URI, the database user/password, and that "
+                    "Atlas > Network Access allows 0.0.0.0/0. The API keeps running and retries every 30 s.",
+                    type(exc).__name__,
+                )
         yield
         database.close()
 
