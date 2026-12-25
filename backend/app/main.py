@@ -2,8 +2,12 @@ import logging
 import os
 from contextlib import asynccontextmanager
 
-from fastapi import FastAPI
+from urllib.parse import urlparse
+
+from fastapi import FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import JSONResponse
+from pymongo.errors import ConnectionFailure, ServerSelectionTimeoutError
 
 from .core import database
 from .core.config import settings
@@ -35,9 +39,11 @@ def create_app(connect_db: bool = True) -> FastAPI:
                 log.info("Connected to MongoDB (database: %s).", settings.mongodb_db)
             except Exception as exc:  # noqa: BLE001
                 # Keep serving (health check stays green) and retry on the next requests.
+                host = urlparse(settings.mongodb_uri).hostname or "?"  # host only, never the password
                 log.error(
-                    "Could not reach MongoDB (%s). Check MONGODB_URI, the database user/password, and that "
+                    "Could not reach MongoDB at %s (%s). Check MONGODB_URI, the database user/password, and that "
                     "Atlas > Network Access allows 0.0.0.0/0. The API keeps running and retries every 30 s.",
+                    host,
                     type(exc).__name__,
                 )
         yield
@@ -53,6 +59,14 @@ def create_app(connect_db: bool = True) -> FastAPI:
         allow_headers=["Content-Type", "X-Requested-With"],
     )
     install_security_middleware(app)
+
+    @app.exception_handler(ServerSelectionTimeoutError)
+    @app.exception_handler(ConnectionFailure)
+    async def database_down(_: Request, exc: Exception):
+        log.error("Database not reachable during a request (%s).", type(exc).__name__)
+        return JSONResponse(
+            {"detail": "The database is not reachable right now. Please try again in a minute."}, status_code=503
+        )
     for router in [public.router, *admin.routers]:
         app.include_router(router)
     return app
